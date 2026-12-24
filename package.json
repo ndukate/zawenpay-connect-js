@@ -1,0 +1,36 @@
+{
+  "name": "zawenpay-connect",
+  "version": "0.1.1",
+  "description": "SDK serveur JavaScript pour ZawenConnect (place de marché, commissions, remboursements), signatures d'événements vérifiées, aucune dépendance.",
+  "type": "module",
+  "main": "zawenpay-connect.mjs",
+  "exports": "./zawenpay-connect.mjs",
+  "files": [
+    "zawenpay-connect.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "zawenpay",
+    "zawenconnect",
+    "marketplace",
+    "mobile-money",
+    "commission",
+    "rdc"
+  ],
+  "license": "MIT",
+  "homepage": "https://zawenpay.com",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ndukate/zawenpay-connect-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ndukate/zawenpay-connect-js/issues"
+  }
+}

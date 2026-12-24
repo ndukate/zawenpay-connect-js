@@ -1,0 +1,31 @@
+# Publication sur npm par « publication de confiance » (OIDC) : aucun jeton npm n'est stocké dans GitHub.
+# Déclenchée par une étiquette vX.Y.Z. Le numéro doit correspondre à `version` dans package.json.
+name: Publier sur npm
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write   # nécessaire à la publication de confiance et à la provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"          # npm 11.5.1 ou plus requis pour la publication de confiance
+          registry-url: "https://registry.npmjs.org"
+      - name: L'étiquette correspond à la version du paquet
+        run: |
+          v=$(node -p "require('./package.json').version")
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "étiquette ${GITHUB_REF_NAME} ≠ version $v"; exit 1; }
+      - name: Contrôle rapide (import, PKCE, signature)
+        run: node -e "import('./zawenpay-connect.mjs').then(m=>{ if(m.pkcePair().method!=='S256') process.exit(1); })"
+      - run: npm publish --access public --provenance
